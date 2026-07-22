@@ -1,0 +1,70 @@
+.wrap {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  box-shadow: var(--shadow-md);
+  margin: 22px 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+.dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.dots span:nth-child(1) {
+  background: #ff5f57;
+}
+.dots span:nth-child(2) {
+  background: #febc2e;
+}
+.dots span:nth-child(3) {
+  background: #28c840;
+}
+
+.lang {
+  margin-left: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #8b95b0;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.copy {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #c4ccdd;
+  font-size: 0.76rem;
+  font-weight: 500;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.copy:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* The highlighter renders a <pre>; allow horizontal scrolling for long lines. */
+.wrap :global(pre) {
+  overflow-x: auto;
+}

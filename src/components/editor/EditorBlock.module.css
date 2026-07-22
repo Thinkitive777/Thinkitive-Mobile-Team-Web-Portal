@@ -1,0 +1,191 @@
+.block {
+  display: flex;
+  gap: 6px;
+  border-radius: var(--radius);
+  padding: 4px;
+  transition: background 0.16s ease;
+}
+
+.block:hover {
+  background: var(--surface-2);
+}
+
+/* ---- Left gutter with move controls ---- */
+.gutter {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 6px;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.block:hover .gutter,
+.block:focus-within .gutter {
+  opacity: 1;
+}
+
+.moveGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- Toolbar: type + language + actions ---- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  opacity: 0;
+  height: 30px;
+  transition: opacity 0.16s ease;
+}
+.block:hover .toolbar,
+.block:focus-within .toolbar {
+  opacity: 1;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.typeSelect,
+.langSelect {
+  appearance: none;
+  padding: 5px 26px 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+.typeSelect:hover,
+.langSelect:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.typeSelect:focus,
+.langSelect:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.langSelect {
+  color: var(--accent);
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.iconBtn:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+.iconBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.danger:hover:not(:disabled) {
+  color: #e11d48;
+  border-color: #f6c6d1;
+}
+
+/* ---- The editable textarea ---- */
+.textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  line-height: 1.7;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 1.02rem;
+}
+.textarea:focus {
+  outline: none;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.textarea::placeholder {
+  color: var(--text-subtle);
+}
+
+/* Per-type visual differentiation while writing */
+.t_heading1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.t_heading2 {
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+.t_heading3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.t_quote {
+  font-style: italic;
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+  color: var(--text-muted);
+}
+
+.codeArea {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  background: var(--code-bg);
+  color: #e5e9f5;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--code-border);
+}
+.codeArea:focus {
+  background: var(--code-bg);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.codeArea::placeholder {
+  color: #5a6688;
+}
+
+/* ---- Divider preview ---- */
+.dividerPreview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 6px;
+}
+.dividerPreview span {
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+}
+.dividerPreview em {
+  font-style: normal;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+}
