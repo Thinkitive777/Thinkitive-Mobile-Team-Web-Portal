@@ -1,0 +1,82 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.sm {
+  padding: 3px 10px;
+  font-size: 0.72rem;
+}
+.md {
+  padding: 4px 12px;
+  font-size: 0.78rem;
+}
+
+/* Muted, subtle hue variants — soft backgrounds with readable text. */
+.badge[data-hue='blue'] {
+  background: #eff4ff;
+  color: #2563eb;
+  border-color: #dbe4ff;
+}
+.badge[data-hue='violet'] {
+  background: #f3f0ff;
+  color: #7c3aed;
+  border-color: #e5deff;
+}
+.badge[data-hue='teal'] {
+  background: #ecfdf7;
+  color: #0d9488;
+  border-color: #ccf2e8;
+}
+.badge[data-hue='amber'] {
+  background: #fef6ec;
+  color: #b45309;
+  border-color: #fce4c4;
+}
+.badge[data-hue='rose'] {
+  background: #fdf0f3;
+  color: #be1857;
+  border-color: #fad4de;
+}
+.badge[data-hue='slate'] {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #e2e8f0;
+}
+
+/* Dark theme: dim the fills, keep the accent legible. */
+[data-theme='dark'] .badge[data-hue='blue'] {
+  background: #172033;
+  color: #7ab0ff;
+  border-color: #24324d;
+}
+[data-theme='dark'] .badge[data-hue='violet'] {
+  background: #201a33;
+  color: #b79bff;
+  border-color: #322a52;
+}
+[data-theme='dark'] .badge[data-hue='teal'] {
+  background: #10241f;
+  color: #4dd6bd;
+  border-color: #1e3d36;
+}
+[data-theme='dark'] .badge[data-hue='amber'] {
+  background: #271e12;
+  color: #e0a458;
+  border-color: #3d3020;
+}
+[data-theme='dark'] .badge[data-hue='rose'] {
+  background: #271520;
+  color: #f082a8;
+  border-color: #3d2130;
+}
+[data-theme='dark'] .badge[data-hue='slate'] {
+  background: #1a2233;
+  color: #9aa7bd;
+  border-color: #2c3852;
+}
